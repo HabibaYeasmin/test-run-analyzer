@@ -1,43 +1,52 @@
 # Test Run Analyzer
 
-A C++ console application that reads QA test results and generates a summary.
-It counts passed, failed, and not-run records, lists failed test IDs,
-and flags records with missing IDs or unrecognized statuses for review.
+Test Run Analyzer is a C++ console application that summarizes QA test
+results. It counts passed, failed, and not-run records, lists failed test
+IDs, and flags records with missing IDs or unrecognized statuses for review.
 
-## Run the app
+## How to run
 
 Keep `main.cpp` and `seemo.txt` in the same folder. Open a terminal in that
-folder and run these commands with a C++17-capable `g++` compiler:
+folder and run the following commands with a C++17-capable `g++` compiler:
 
 ```sh
 g++ -std=c++17 main.cpp -o reporter
 ./reporter
 ```
 
-The app reads `seemo.txt` by default. In OnlineGDB, keep both files in the
-same project and click **Run**.
+The application reads `seemo.txt` by default.
 
 ## Input format
 
-The app looks for the `test_id` and `status` columns by name.
-Test IDs can be numbers or text. Comma-separated and tab-separated text
-are supported.
+The application finds the `test_id` and `status` columns by name.
+It accepts comma-separated or tab-separated text. Status values are
+case-insensitive.
 
-This example shows the input format:
+Example input:
 
 ```csv
 test_id,status
 1,pass
-2,fail
-3,NOT_RUN
+16,fail
+,pass
 ```
 
-For this example, the report shows one passed record, one failed record,
-one not-run record, and zero records needing review. It lists `2` as the
-failed test ID.
+Example output:
+
+```text
+Source: seemo.txt
+Passed: 1
+Failed: 1
+Not run: 0
+Needs review: 1
+Failed test IDs:
+- 16
+```
+
+The last row is flagged for review because its test ID is missing.
 
 ## Verification
 
-Verified the application using a 46-row input file. It reported 30 passed
-records, 14 failed records, and 2 records flagged for review because their
-test IDs were missing.
+Tested the application with a 46-row input file. The report counted
+30 passed records and 14 failed records, and flagged 2 records for review
+because their test IDs were missing. It also listed the 14 failed test IDs.
